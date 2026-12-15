@@ -7,6 +7,31 @@
 const POSTS = [
 
     {
+    id: 22,
+    date: "2026-12-15",
+    dateLabel: "2026年12月15日",
+    category: "up",
+    categoryLabel: "📺 アプデ",
+    title: "クソコラLA写真供養",
+    summary: "LAページ一覧でふざけ過ぎてすみません",
+    body: `
+      <p>LAページ一覧でふざけ過ぎてすみません<br/>
+      キラークイーンのやつは消しました。<br/>
+      <hr>
+      でも、クリスマスの帽子被るのはいいって言われたし、できれば被りたいです🥹<br/>
+      本当に被りたいです！どうかお願いします<br/>
+      LAページをクリスマスの華やかさで明るく親しみやすい雰囲気にしたいです！！<br/>
+      ついでに、作ったけど没になったLA写真の供養をしておきますね<br/>
+      <br/>
+      <img src="diary_img/my1.png" width="250">
+      <img src="diary_img/my2.png" width="250">
+      <img src="diary_img/my3.png" width="250">
+      <img src="diary_img/my5.png" width="250">
+
+      `,
+    },
+
+    {
     id: 21,
     date: "2026-12-09",
     dateLabel: "2026年12月09日",
