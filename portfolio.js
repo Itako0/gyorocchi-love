@@ -259,16 +259,6 @@ async function showList() {
       }
       const w = works[idx];
 
-      // 閲覧記録を登録して最新の閲覧数を取得
-      let viewCount = 0;
-
-      try {
-        const result = await registerPortfolioView(id);
-        viewCount = result.view ?? 0;
-      } catch (error) {
-        console.error("閲覧記録の登録エラー:", error);
-      }
-
       document.title = `${w.title} | 梶原のウェブサイト`;
       const setMeta = (sel, v) => { const el = document.querySelector(sel); if (el) el.setAttribute('content', v); };
       setMeta('meta[name="description"]', w.summary || '');
@@ -289,8 +279,8 @@ async function showList() {
           <h1>${esc(w.title)}</h1>
           ${w.date ? `<p class="work-date">${esc(w.date)}</p>` : ''}
 
-          <p class="work-views">
-            👁 閲覧数：${viewCount.toLocaleString()}
+          <p class="work-views" id="detailViews">
+            👁 閲覧数：読み込み中……
           </p>
         </header>
         ${art(w, idx, 'article-cover')}
@@ -299,6 +289,27 @@ async function showList() {
           ${links ? `<div class="work-links">${links}</div>` : ''}
         </div>
         ${pager}</div>`;
+
+        // 閲覧記録の登録はバックグラウンドで実行
+        (async () => {
+          const countElement = document.getElementById('detailViews');
+
+          try {
+            const result = await registerPortfolioView(id);
+
+            if (countElement) {
+              countElement.textContent =
+                `👁 閲覧数：${(result.view ?? 0).toLocaleString()}`;
+            }
+
+          } catch (error) {
+            console.error("閲覧記録の登録エラー:", error);
+
+            if (countElement) {
+              countElement.textContent = '👁 閲覧数：取得できません';
+            }
+          }
+        })();
     }
 
     /* ───────── 登録ツール（?admin） ───────── */
