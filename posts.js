@@ -23,10 +23,10 @@ const POSTS = [
       LAページをクリスマスの華やかさで明るく親しみやすい雰囲気にしたいです！！<br/>
       ついでに、作ったけど没になったLA写真の供養をしておきますね<br/>
       <br/>
-      <img src="diary_img/my1.png" width="250">
-      <img src="diary_img/my2.png" width="250">
-      <img src="diary_img/my3.png" width="250">
-      <img src="diary_img/my5.png" width="250">
+      <img src="diary_img/my1.png" width="200">
+      <img src="diary_img/my2.png" width="200">
+      <img src="diary_img/my3.png" width="200">
+      <img src="diary_img/my5.png" width="200">
 
       `,
     },
