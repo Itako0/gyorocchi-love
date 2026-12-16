@@ -1,4 +1,124 @@
-function render () {
+// ── Supabase設定 ──
+
+const SUPABASE_URL = 'https://awjapbybodvnrtchqtoq.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_m7sUAzaVO96-rQrPRKaUBQ_uWCRh7oa';
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+// 匿名認証を初期化
+let authPromise = null;
+
+async function initializeSupabase() {
+  if (!authPromise) {
+    authPromise = (async () => {
+      const {
+        data: { session },
+        error
+      } = await supabaseClient.auth.getSession();
+
+      if (error) throw error;
+
+      if (!session) {
+        const { error: signInError } =
+          await supabaseClient.auth.signInAnonymously();
+
+        if (signInError) throw signInError;
+      }
+    })().catch(error => {
+      authPromise = null;
+      throw error;
+    });
+  }
+
+  return authPromise;
+}
+
+async function portfolioApi(functionName, method, portfolioId) {
+  await initializeSupabase();
+
+  const {
+    data: { session },
+    error: sessionError,
+  } = await supabaseClient.auth.getSession();
+
+  if (sessionError) throw sessionError;
+  if (!session) throw new Error("Authentication required");
+
+  const url = new URL(
+    `${SUPABASE_URL}/functions/v1/${functionName}`
+  );
+
+  const options = {
+    method,
+    headers: {
+      "Content-Type": "application/json",
+      "apikey": SUPABASE_PUBLISHABLE_KEY,
+      "Authorization": `Bearer ${session.access_token}`,
+    },
+  };
+
+  if (method === "GET") {
+    url.searchParams.set("portfolio_id", portfolioId);
+  } else {
+    options.body = JSON.stringify({
+      portfolio_id: portfolioId,
+    });
+  }
+
+  
+const response = await fetch(url, options);
+
+const responseText = await response.text();
+
+let result;
+
+try {
+  result = JSON.parse(responseText);
+} catch {
+  result = { raw: responseText };
+}
+
+if (!response.ok) {
+  console.error("Supabase API Error:", {
+    status: response.status,
+    response: result,
+    portfolioId,
+  });
+
+  throw new Error(
+    result.error ||
+    result.message ||
+    result.raw ||
+    `HTTP ${response.status}`
+  );
+}
+
+return result;
+
+}
+
+// 閲覧数を取得
+async function getPortfolioViews(portfolioId) {
+  return portfolioApi(
+    "get-portfolio-views",
+    "GET",
+    portfolioId
+  );
+}
+
+// 閲覧記録を登録
+async function registerPortfolioView(portfolioId) {
+  return portfolioApi(
+    "view-portfolio",
+    "POST",
+    portfolioId
+  );
+}
+
+async function render () {
     const $ = id => document.getElementById(id);
     const view = $('view');
     const params = new URLSearchParams(location.search);
@@ -49,26 +169,86 @@ function render () {
     }
 
     /* ───────── 一覧 ───────── */
-    const header = 
-    '<div class="section-header"><h1 class="section-title">ポートフォリオ</h1><p class="section-sub">自主開発した主要なゲームやアプリ、システムなど載せれるものは全部載せたいですね<br/>Appは学校のpcでプレイできないものがほとんどです。<br/>動画とか公式サイトは貼ってるので是非見て行ってください。</p></div>';
-    function showList() {
-      view.innerHTML = header + '<div class="works-grid" id="worksGrid">' + works.map((w, i) => `
-        <article class="work-card">
-          ${art(w, i)}
-          <div class="work-info">
-            <h2 class="work-title">${esc(w.title)}</h2>
-            <p class="work-summary">${esc(w.summary)}</p>
-            ${tags(w)}
-            <a href="${detailUrl(w.id)}" class="btn btn-dark">READ MORE →</a>
-          </div>
-        </article>`).join('') + '</div><div class="page-foot"><a href="index.html" class="btn btn-ghost">← TOPへ戻る</a></div>';
+    
+/* ───────── 一覧 ───────── */
 
-      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); io.unobserve(e.target); } }), { threshold: 0.15 });
-      view.querySelectorAll('.work-card').forEach(el => io.observe(el));
+  const header =
+    '<div class="section-header"><h1 class="section-title">ポートフォリオ</h1><p class="section-sub">自主開発した主要なゲームやアプリ、システムなど載せれるものは全部載せたいですね<br/>Appは学校のpcでプレイできないものがほとんどです。<br/>動画とか公式サイトは貼ってるので是非見て行ってください。</p></div>';
+
+  
+/* ───────── 一覧 ───────── */
+
+async function showList() {
+
+  // まず閲覧数を「読み込み中……」として一覧を描画
+  view.innerHTML =
+    header +
+    '<div class="works-grid" id="worksGrid">' +
+    works.map((w, i) => `
+      <article class="work-card">
+        ${art(w, i)}
+        <div class="work-info">
+          <h2 class="work-title">${esc(w.title)}</h2>
+          <p class="work-summary">${esc(w.summary)}</p>
+          ${tags(w)}
+
+          <p class="work-views" id="views-${esc(w.id)}">
+            👁 閲覧数：読み込み中……
+          </p>
+
+          <a href="${detailUrl(w.id)}"
+             class="btn btn-dark">
+            READ MORE →
+          </a>
+        </div>
+      </article>
+    `).join('') +
+    '</div><div class="page-foot"><a href="index.html" class="btn btn-ghost">← TOPへ戻る</a></div>';
+
+  // スクロール時の表示アニメーション
+  const io = new IntersectionObserver(
+    es => es.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('revealed');
+        io.unobserve(e.target);
+      }
+    }),
+    { threshold: 0.15 }
+  );
+
+  view.querySelectorAll('.work-card').forEach(
+    el => io.observe(el)
+  );
+
+  // ここから先はバックグラウンドで閲覧数を取得
+  works.forEach(async w => {
+    const countElement = document.getElementById(
+      `views-${w.id}`
+    );
+
+    if (!countElement) return;
+
+    try {
+      const result = await getPortfolioViews(w.id);
+
+      countElement.textContent =
+        `👁 閲覧数：${(result.view ?? 0).toLocaleString()}`;
+
+    } catch (error) {
+      console.error(
+        `閲覧数取得エラー (${w.id}):`,
+        error
+      );
+
+      countElement.textContent = '👁 閲覧数：取得できません';
     }
+  });
+}
+
+
 
     /* ───────── 詳細（ブログ形式） ───────── */
-    function showDetail(id) {
+    async function showDetail(id) {
       const idx = works.findIndex(w => w.id === id);
       if (idx < 0) {
         document.title = '作品が見つかりません | 梶原のウェブサイト';
@@ -78,6 +258,17 @@ function render () {
         return;
       }
       const w = works[idx];
+
+      // 閲覧記録を登録して最新の閲覧数を取得
+      let viewCount = 0;
+
+      try {
+        const result = await registerPortfolioView(id);
+        viewCount = result.view ?? 0;
+      } catch (error) {
+        console.error("閲覧記録の登録エラー:", error);
+      }
+
       document.title = `${w.title} | 梶原のウェブサイト`;
       const setMeta = (sel, v) => { const el = document.querySelector(sel); if (el) el.setAttribute('content', v); };
       setMeta('meta[name="description"]', w.summary || '');
@@ -93,7 +284,15 @@ function render () {
 
       view.innerHTML = `<div class="article">
         <a class="btn btn-ghost back-btn" href="portfolio.html">← ポートフォリオ一覧へ戻る</a>
-        <header class="work-head">${tags(w)}<h1>${esc(w.title)}</h1>${w.date ? `<p class="work-date">${esc(w.date)}</p>` : ''}</header>
+        <header class="work-head">
+          ${tags(w)}
+          <h1>${esc(w.title)}</h1>
+          ${w.date ? `<p class="work-date">${esc(w.date)}</p>` : ''}
+
+          <p class="work-views">
+            👁 閲覧数：${viewCount.toLocaleString()}
+          </p>
+        </header>
         ${art(w, idx, 'article-cover')}
         <div class="article-card">
           <div class="article-body">${renderBody(w.body || w.summary)}</div>
@@ -218,8 +417,8 @@ function render () {
 
     /* ───────── どの画面を出すか ───────── */
     if (params.has('admin')) showAdmin();
-    else if (params.has('id')) showDetail(params.get('id'));
-    else showList();
+    else if (params.has('id')) await showDetail(params.get('id'));
+    else await showList();
   }
 
 render();
