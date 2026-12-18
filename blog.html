@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ブログ — 梶原のウェブサイト</title>
-  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Shippori+Mincho:wght@400;600;700;800&family=Kaisei+Decol:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Shippori+Mincho:wght@400;600;700;800&family=Kaisei+Decol:wght@400;700&family=VT323&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="common.css" />
   <link rel="stylesheet" href="cursor.css" />
   <link rel="stylesheet" href="blog.css" />
@@ -21,18 +21,143 @@
   </style>
 <body>
 
-  <!-- 背景のDANGERテープ（静止・光の丸の手前／killer・blogreiの奥） -->
-  <div class="warning-tapes" aria-hidden="true">
-    <div class="warning-tape tape-1"></div>
-    <div class="warning-tape tape-2"></div>
-    <div class="warning-tape tape-3"></div>
-    <div class="warning-tape tape-4"></div>
-    <div class="warning-tape tape-5"></div>
-    <div class="warning-tape tape-6"></div>
+  <!-- 背景：青みを帯びたサイバーなコード画面（固定・ゆっくり流れる／光の丸・killer・記事ブロックの奥） -->
+  <div class="cyber-bg" aria-hidden="true">
+    <div class="cyber-scroll">
+      <pre class="cyber-code">A problem has been detected and userOS has been shut down to prevent damage
+to your digitalised memories and conscience.
+
+If this is the first time you've seen this stop error screen, do not panic,
+simply follow these steps:
+
+Check to make sure any new hardware or software is properly installed.
+If this is your first conscience transfer, ask your hardware or software
+manufacturer for any necessary updates you might need.
+
+If problems continue, disable or remove any newly installed hardware or
+software on your new synthetic body (SYNTHBOD). Disable BIOS memory options
+such as caching or shadowing.If necessary, please ask the trained
+technicians on hand to remove or disable the components that are causing
+the transfer issues.
+
+Technical information:
+*** STOP: 0x66666666 (0xSEP02K87,0x00Y0U000,0x00000000,0x00D1ED00)
+
+Beginning transfer of memory and conscience.
+Memory and conscience transfer complete.
+Contact your friendly SYNTHBOD corporation or technical support group for
+further assistance.
+
+<span class="hl">$ ssh root@synthbod --port 6666</span>
+Welcome to SYNTHBOD OS 9.9 (GNU/Linux 6.6.6-cyber x86_64)
+<span class="dim">Last login: Fri Dec 18 13:07:00 2026 from 127.0.0.1</span>
+
+<span class="hl">$ ./boot.sh --mode=cyber</span>
+[  OK  ] Mounting /dev/memory0 ...
+[  OK  ] Loading conscience.ko
+[  OK  ] Starting neural-link.service
+[ WARN ] heartbeat irregular: 0x00D1ED00
+[  OK  ] Reached target Graphical Interface.
+
+<span class="hl">$ cat /proc/conscience</span>
+0x7FFF5FBFF8A0: 4D 45 4D 4F 52 59 00 00 53 59 4E 54 48 42 4F 44
+0x7FFF5FBFF8B0: 43 4F 4E 53 43 49 45 4E 43 45 00 00 00 00 00 00
+0x7FFF5FBFF8C0: 6B 61 6A 69 68 61 72 61 00 00 00 00 00 00 00 00
+
+<span class="hl">$ python3 transfer.py</span>
+for block in memory.blocks():
+    if block.verify(): uplink.send(block)
+    else: raise StopError(0x66666666)
+>>> transfer complete (100%)<span class="cursor">█</span>
+</pre>
+      <pre class="cyber-code">A problem has been detected and userOS has been shut down to prevent damage
+to your digitalised memories and conscience.
+
+If this is the first time you've seen this stop error screen, do not panic,
+simply follow these steps:
+
+Check to make sure any new hardware or software is properly installed.
+If this is your first conscience transfer, ask your hardware or software
+manufacturer for any necessary updates you might need.
+
+If problems continue, disable or remove any newly installed hardware or
+software on your new synthetic body (SYNTHBOD). Disable BIOS memory options
+such as caching or shadowing.If necessary, please ask the trained
+technicians on hand to remove or disable the components that are causing
+the transfer issues.
+
+Technical information:
+*** STOP: 0x66666666 (0xSEP02K87,0x00Y0U000,0x00000000,0x00D1ED00)
+
+Beginning transfer of memory and conscience.
+Memory and conscience transfer complete.
+Contact your friendly SYNTHBOD corporation or technical support group for
+further assistance.
+
+<span class="hl">$ ssh root@synthbod --port 6666</span>
+Welcome to SYNTHBOD OS 9.9 (GNU/Linux 6.6.6-cyber x86_64)
+<span class="dim">Last login: Fri Dec 18 13:07:00 2026 from 127.0.0.1</span>
+
+<span class="hl">$ ./boot.sh --mode=cyber</span>
+[  OK  ] Mounting /dev/memory0 ...
+[  OK  ] Loading conscience.ko
+[  OK  ] Starting neural-link.service
+[ WARN ] heartbeat irregular: 0x00D1ED00
+[  OK  ] Reached target Graphical Interface.
+
+<span class="hl">$ cat /proc/conscience</span>
+0x7FFF5FBFF8A0: 4D 45 4D 4F 52 59 00 00 53 59 4E 54 48 42 4F 44
+0x7FFF5FBFF8B0: 43 4F 4E 53 43 49 45 4E 43 45 00 00 00 00 00 00
+0x7FFF5FBFF8C0: 6B 61 6A 69 68 61 72 61 00 00 00 00 00 00 00 00
+
+<span class="hl">$ python3 transfer.py</span>
+for block in memory.blocks():
+    if block.verify(): uplink.send(block)
+    else: raise StopError(0x66666666)
+>>> transfer complete (100%)<span class="cursor">█</span>
+</pre>
+    </div>
   </div>
 
-  <!-- 左上の killer.png（niwatori より下・ふわふわ動く） -->
-  <img src="assets/img/killer.png" alt="" class="blog-killer" aria-hidden="true" />
+  <!-- ヘッダーの下に垂れる配線：固定・画像／ボックス／ボタンの後ろ（高さは下のスクリプトで取得） -->
+  <div class="nav-cables" aria-hidden="true">
+    <svg class="cable" style="left:5%;--dur:5.5s;--delay:0s;--rot:2.5deg" width="44" height="134" viewBox="0 0 44 134" xmlns="http://www.w3.org/2000/svg"><path class="cable-line" d="M22 0 V30 C22 60 6 62 10 88 C12 98 20 100 20 106"/><path class="cable-hi" d="M22 0 V30 C22 60 6 62 10 88 C12 98 20 100 20 106"/><rect class="plug" x="14" y="106" width="12" height="14" rx="2"/><path class="prong" d="M17 120v6M23 120v6"/></svg>
+    <svg class="cable" style="left:19%;--dur:4.6s;--delay:-1.2s;--rot:3deg" width="44" height="96" viewBox="0 0 44 96" xmlns="http://www.w3.org/2000/svg"><path class="cable-line" d="M22 0 V20 C22 50 38 52 34 74"/><path class="cable-hi" d="M22 0 V20 C22 50 38 52 34 74"/><circle class="spark" cx="34" cy="78" r="2.6"/><path class="spark-ray" d="M34 73v-3M29 81l-3 2M39 81l3 2"/></svg>
+    <svg class="cable" style="left:38%;--dur:6.2s;--delay:-2.4s;--rot:2.2deg" width="56" height="142" viewBox="0 0 56 142" xmlns="http://www.w3.org/2000/svg"><path class="cable-line" d="M16 0 V24 C16 70 40 70 36 108 V112"/><path class="cable-hi" d="M16 0 V24 C16 70 40 70 36 108 V112"/><path class="cable-line" d="M30 0 V18 C30 52 12 60 16 94 V98"/><path class="cable-hi" d="M30 0 V18 C30 52 12 60 16 94 V98"/><rect class="plug" x="30" y="112" width="12" height="14" rx="2"/><path class="prong" d="M33 126v6M39 126v6"/><rect class="plug" x="10" y="98" width="12" height="14" rx="2"/><path class="prong" d="M13 112v6M19 112v6"/></svg>
+    <svg class="cable" style="left:63%;--dur:5.2s;--delay:-0.6s;--rot:2.8deg" width="44" height="112" viewBox="0 0 44 112" xmlns="http://www.w3.org/2000/svg"><path class="cable-line" d="M22 0 C22 30 36 34 32 62 C30 78 20 80 20 88"/><path class="cable-hi" d="M22 0 C22 30 36 34 32 62 C30 78 20 80 20 88"/><rect class="plug" x="14" y="88" width="12" height="14" rx="2"/><path class="prong" d="M17 102v6M23 102v6"/></svg>
+    <svg class="cable" style="left:81%;--dur:4.2s;--delay:-3s;--rot:3.2deg" width="48" height="100" viewBox="0 0 48 100" xmlns="http://www.w3.org/2000/svg"><path class="cable-line" d="M24 0 V16 C24 46 8 50 12 76"/><path class="cable-hi" d="M24 0 V16 C24 46 8 50 12 76"/><circle class="spark" cx="12" cy="80" r="2.6"/><path class="spark-ray" d="M12 75v-3M7 83l-3 2M17 83l3 2"/></svg>
+    <svg class="cable" style="left:93%;--dur:5.8s;--delay:-1.8s;--rot:2.4deg" width="44" height="128" viewBox="0 0 44 128" xmlns="http://www.w3.org/2000/svg"><path class="cable-line" d="M22 0 V26 C22 58 38 60 34 86 C32 98 24 100 24 104"/><path class="cable-hi" d="M22 0 V26 C22 58 38 60 34 86 C32 98 24 100 24 104"/><rect class="plug" x="18" y="104" width="12" height="14" rx="2"/><path class="prong" d="M21 118v6M27 118v6"/></svg>
+  </div>
+
+  <!-- 右側の配線（回路）デザイン：固定表示・光の点が流れる -->
+  <div class="circuit-bg" aria-hidden="true">
+      <svg class="circuit-svg" viewBox="0 0 200 800" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <path class="trace" d="M200 40 H150 L130 60 V200 L110 220 H60"/>
+        <path class="trace" d="M200 120 H178 L162 136 V330 L142 350 H96 V424"/>
+        <path class="trace" d="M200 250 H184 L170 264 V300"/>
+        <path class="trace" d="M200 470 H140 L120 490 V610 L100 630 H44"/>
+        <path class="trace" d="M200 560 H172 L156 576 V700 L136 720 H108"/>
+        <path class="trace" d="M200 700 H160 L146 686 V650 L130 634"/>
+        <path class="trace" d="M200 380 H172 L158 394 V450"/>
+        <path class="trace" d="M200 780 H120 L104 764 V740"/>
+        <path class="pulse" pathLength="100" d="M200 40 H150 L130 60 V200 L110 220 H60" style="animation-delay:0.0s"/>
+        <path class="pulse" pathLength="100" d="M200 120 H178 L162 136 V330 L142 350 H96 V424" style="animation-delay:0.9s"/>
+        <path class="pulse" pathLength="100" d="M200 470 H140 L120 490 V610 L100 630 H44" style="animation-delay:2.7s"/>
+        <path class="pulse" pathLength="100" d="M200 560 H172 L156 576 V700 L136 720 H108" style="animation-delay:3.6s"/>
+        <circle class="node" cx="60" cy="220" r="4.5"/>
+        <circle class="node" cx="96" cy="424" r="4.5"/>
+        <circle class="node" cx="170" cy="300" r="4.5"/>
+        <circle class="node" cx="44" cy="630" r="4.5"/>
+        <circle class="node" cx="108" cy="720" r="4.5"/>
+        <circle class="node" cx="130" cy="634" r="4.5"/>
+        <circle class="node" cx="158" cy="450" r="4.5"/>
+        <circle class="node" cx="104" cy="740" r="4.5"/>
+        <g class="chip"><rect x="86" y="420" width="20" height="26" rx="2"/><path d="M86 426h-5M86 433h-5M86 440h-5M106 426h5M106 433h5M106 440h5"/></g>
+      </svg>
+  </div>
+
+  <!-- 左上の wii.gif（ふわふわ動く） -->
+  <img src="assets/img/wii.gif" alt="" class="blog-killer" aria-hidden="true" />
 
 
   <!-- NAV -->
@@ -52,7 +177,7 @@
 
   <!-- BLOG HERO -->
   <section class="blog-hero">
-    <img src="assets/img/niwatori.gif" alt="" class="blog-niwatori" />
+    <img src="assets/img/blog_ayanami.png" alt="" class="blog-ayanami" />
     <div class="blog-hero-badge">✏️ 梶原のブログ</div>
     <h1>MY <span>BLOG</span></h1>
     <p>日々のことをゆるっと書きます。<br/>
@@ -119,5 +244,13 @@
     <script src="posts.js"></script>
     <script src="warning.js"></script>
     <script src="blog.js"></script>
+    <script>
+      /* ヘッダーの高さを取得して、垂れる配線の付け根をヘッダーの下端に合わせる */
+      (function () {
+        var nav = document.querySelector('.navbar');
+        function setNavH() { if (nav) document.documentElement.style.setProperty('--nav-h', nav.offsetHeight + 'px'); }
+        setNavH(); window.addEventListener('resize', setNavH); window.addEventListener('load', setNavH);
+      })();
+    </script>
 </body>
 </html>
