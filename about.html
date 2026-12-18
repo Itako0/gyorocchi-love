@@ -88,17 +88,17 @@
             <dt>好きなもの</dt><dd>金、自由、家族</dd>
             <dt>趣味</dt><dd>自己研鑽、システム開発、読書、お昼寝、アニメ</dd>
             <dt>LA目標</dt><dd>全てに努力し、ミスを減らす</dd>
-            <dt>人生目標</dt><dd>楽に生き、楽に死ぬ</dd>
+            <dt>人生目標</dt><dd>楽に自由に生き、楽に自由に死ぬ</dd>
             <dt>興味のある思想</dt><dd>楽観的虚無主義、悲観主義</dd>
-            <dt>影響源</dt><dd>E・M・シオラン、アダム・スミス、親鸞、エピクロス</dd>
+            <dt>影響源</dt><dd>E・M・シオラン、アダム・スミス、親鸞、エピクロス、母</dd>
           </dl>
         </div>
       </section>
 
       <!-- ═══ 経歴 ═══ -->
       <section class="block reveal">
-        <h2 class="block-title">経歴<small>HISTORY</small></h2>
-        <div class="card timeline">
+        <h2 class="block-title" id="history-title"><span id="history-title-main">経歴</span><small id="history-title-sub">HISTORY</small></h2>
+        <div class="card timeline" id="history-normal">
 
           <div class="tl-item">
             <span class="tl-year">2026/11</span>
@@ -161,6 +161,58 @@
             歴史学科に所属、当時は中国の仏教美術に興味を持ってました。</p>
           </div>
         </div>
+
+      <!-- ═══ 負の経歴 ═══ -->
+        <div class="card timeline timeline-neg" id="history-negative" hidden>
+
+          <div class="tl-item">
+            <span class="tl-year">2026/11</span>
+            <h3 class="tl-title">アプリをパクられる</h3>
+            <p class="tl-desc">なんかスタモンパクられて絶望</p>
+          </div>
+
+          <div class="tl-item">
+            <span class="tl-year">2026/10</span>
+            <h3 class="tl-title">車に轢かれる</h3>
+            <p class="tl-desc">車に轢かれてほぼ無傷で生還、よく見たら足が傷たらけで絶望</p>
+          </div>
+
+          <div class="tl-item">
+            <span class="tl-year">2026/09</span>
+            <h3 class="tl-title">家の鍵を落とし締め出される</h3>
+            <p class="tl-desc">長時間、家に入れなくて絶望（警察署で回収）</p>
+          </div>
+
+          <div class="tl-item">
+            <span class="tl-year">2025/11</span>
+            <h3 class="tl-title">10年ぶりにインフルにかかる</h3>
+            <p class="tl-desc">1週間くらい辛くて絶望</p>
+          </div>
+
+          <div class="tl-item">
+            <span class="tl-year">2024/05</span>
+            <h3 class="tl-title">初飲食バイト無能すぎて退職</h3>
+            <p class="tl-desc">無能すぎて、公認戦力外で絶望</p>
+          </div>
+
+          <div class="tl-item">
+            <span class="tl-year">2024/04</span>
+            <h3 class="tl-title">入学早々、学生証を落とす</h3>
+            <p class="tl-desc">こ警察のお世話になって絶望（学生証を回収）</p>
+          </div>
+
+          <div class="tl-item">
+            <span class="tl-year">2024/03</span>
+            <h3 class="tl-title">第一志望の大学に落ちる</h3>
+            <p class="tl-desc">親にため息をつかれて絶望</p>
+          </div>
+
+
+        </div>
+
+        <div class="history-switch">
+          <button type="button" class="btn btn-dark-fill" id="history-toggle" aria-pressed="false">負の経歴 💀</button>
+        </div>
       </section>
  
 
@@ -194,6 +246,24 @@
   <script>
     // ハンバーガーメニュー
     document.getElementById('hamburger').addEventListener('click', () => document.querySelector('.nav-links').classList.toggle('open'));
+    // 経歴 ⇄ 負の経歴 切り替え
+    (() => {
+      const btn = document.getElementById('history-toggle');
+      const normal = document.getElementById('history-normal');
+      const neg = document.getElementById('history-negative');
+      const main = document.getElementById('history-title-main');
+      const sub = document.getElementById('history-title-sub');
+      btn.addEventListener('click', () => {
+        const hell = !document.body.classList.contains('hell');
+        document.body.classList.toggle('hell', hell);
+        normal.hidden = hell;
+        neg.hidden = !hell;
+        main.textContent = hell ? '負の経歴' : '経歴';
+        sub.textContent = hell ? 'NEGATIVE HISTORY' : 'HISTORY';
+        btn.textContent = hell ? '← 経歴に戻る' : '負の経歴 💀';
+        btn.setAttribute('aria-pressed', hell);
+      });
+    })();
     // スクロールで表示
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); io.unobserve(e.target); } }), { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));

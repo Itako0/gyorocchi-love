@@ -105,6 +105,50 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--vsc-purple); ou
 .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.5s, transform 0.5s; }
 .js .reveal.revealed { opacity: 1; transform: none; }
 
+/* ── 経歴切り替えボタン ── */
+.history-switch { margin-top: 24px; text-align: center; }
+.history-switch .btn { cursor: pointer; font-family: inherit; }
+.timeline[hidden] { display: none; }
+
+/* =============================================
+   負の経歴モード（body.hell）— 黒と赤の地獄風
+   ============================================= */
+body { transition: background-color 0.6s; }
+
+/* 画面全体の赤いヴィネット＆ゆらぎ */
+body::after { content: ''; position: fixed; inset: 0; z-index: 9990; pointer-events: none; opacity: 0; transition: opacity 0.8s;
+  background:
+    radial-gradient(ellipse at 50% 120%, rgba(255,60,0,0.35) 0%, transparent 55%),
+    radial-gradient(ellipse at center, transparent 45%, rgba(90,0,0,0.45) 100%),
+    rgba(150,0,0,0.12); }
+body.hell::after { opacity: 1; animation: hellFlicker 3.5s ease-in-out infinite; }
+@keyframes hellFlicker { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.25); } }
+
+body.hell { background-color: #1a0505; }
+body.hell .page { --page-text: #ffd9d2; --page-text-sub: #e3a79c; background: linear-gradient(to bottom, #2b0a0a, #4a0e0a 60%, #2b0a0a); }
+body.hell .page::before { background:
+    radial-gradient(circle 260px at 10% 38%, rgba(255,40,0,0.22) 0%, rgba(255,40,0,0.22) 45%, transparent 100%),
+    radial-gradient(circle 240px at 93% 58%, rgba(200,0,0,0.25) 0%, rgba(200,0,0,0.25) 45%, transparent 100%),
+    radial-gradient(circle 300px at 28% 90%, rgba(255,80,0,0.2) 0%, rgba(255,80,0,0.2) 45%, transparent 100%),
+    radial-gradient(circle 200px at 52% 14%, rgba(255,0,0,0.18) 0%, rgba(255,0,0,0.18) 45%, transparent 100%); }
+body.hell .wiggle-text { color: #ff2a2a; text-shadow: 0 0 12px rgba(255,0,0,0.7), 3px 3px 0 rgba(0,0,0,0.5); }
+body.hell .card { background: rgba(255,228,222,0.88); border-color: rgba(120,0,0,0.5); }
+
+/* 負の経歴カード */
+.timeline-neg { background: #0d0303; border-color: #b00000; box-shadow: 0 0 28px rgba(255,0,0,0.35), inset 0 0 40px rgba(120,0,0,0.35); }
+body.hell .timeline-neg { background: #0d0303; border-color: #b00000; }
+.timeline-neg::before { background: linear-gradient(to bottom, #ff2a2a, #4a0000); box-shadow: 0 0 10px rgba(255,0,0,0.6); }
+.timeline-neg .tl-item::before { background: #000; border-color: #ff2a2a; box-shadow: 0 0 8px rgba(255,0,0,0.8); }
+.timeline-neg .tl-year { background: #c40000; color: #fff; }
+.timeline-neg .tl-title { color: #ffd9d2; text-shadow: 0 0 6px rgba(255,0,0,0.4); }
+.timeline-neg .tl-desc { color: #d99a90; }
+.timeline-neg:not([hidden]) { animation: hellIn 0.6s ease-out; }
+@keyframes hellIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* 切り替えボタン（地獄モード中は赤黒） */
+body.hell .history-switch .btn { background: #c40000; color: #fff; border-color: #000; box-shadow: 4px 4px 0 #000, 0 0 16px rgba(255,0,0,0.6); }
+body.hell .history-switch .btn:hover { background: #000; color: #ff2a2a; border-color: #ff2a2a; }
+
 /* ── レスポンシブ ── */
 @media (max-width: 900px) { .likes { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 760px) {
@@ -119,7 +163,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--vsc-purple); ou
   .facts dd { padding-top: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .page::before, .wiggle-text, .photo-sticker { animation: none; }
+  .page::before, .wiggle-text, .photo-sticker, body.hell::after, .timeline-neg:not([hidden]) { animation: none; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .like:hover { transform: none; }
 }
